@@ -246,6 +246,7 @@
                             'O' => 'Otro'
                         ];
                         ?>
+                        <!-- Este div sirve para mostrar los datos introducidos -->
                         <div class="resultados">
                             <h3>Datos introducidos</h3>
                             <div class="dato-fila">

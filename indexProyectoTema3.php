@@ -52,6 +52,19 @@
             color: white;
         }
         
+        /* ESTILO PARA BOTONES APAGADOS (Sin enlace válido) */
+        .btn[href=""], 
+        .btn[href="#"], 
+        .btn:not([href]) {
+            background-color: #6c757d !important; /* Gris */
+            color: #d3d3d3 !important;
+            border: 1px solid #5c636a !important;
+            pointer-events: none; /* Evita que el ratón haga clic */
+            opacity: 0.65; /* Aspecto deshabilitado */
+            box-shadow: none !important;
+            transform: none !important;
+        }
+        
         /* Centrar el contenido de las celdas para que los botones queden mejor */
         .tabla td {
             vertical-align: middle;
@@ -137,12 +150,24 @@
                         <td>Mostrar el contenido del fichero que se está ejecutando</td>
                         <td><a href="./codigoPHP/ejercicio10.php" class="btn btn-ejecutar">Ejecutar</a></td>
                         <td><a href="./mostarcodigo/muestraEjercicio10.php" class="btn btn-codigo">Codigo</a></td>
-                    </tr>                  
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Mostrar el documento PHPDoc del proyecto que se está ejecutando generado con PHP Documentor</td>
+                        <td><a href="" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio11.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
                     <tr>
                         <td>12</td>
                         <td>Mostrar el contenido de las variables superglobales (utilizando print_r() y foreach())</td>
                         <td><a href="./codigoPHP/ejercicio12.php" class="btn btn-ejecutar">Ejecutar</a></td>
                         <td><a href="./mostarcodigo/muestraEjercicio12.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Crear una función que cuente el número de visitas a la página actual desde una fecha concreta</td>
+                        <td><a href="./codigoPHP/ejercicio13.php" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio13.php" class="btn btn-codigo">Codigo</a></td>
                     </tr>
                     <tr>
                         <td>14</td>
@@ -155,6 +180,39 @@
                         <td>Crear e inicializar un array con el sueldo percibido de lunes a domingo. Recorrer el array para calcular el sueldo percibido durante la semana. (Array asociativo con los nombres de los días de la semana).</td>
                         <td><a href="./codigoPHP/ejercicio15.php" class="btn btn-ejecutar">Ejecutar</a></td>
                         <td><a href="./mostarcodigo/muestraEjercicio15.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Recorrer el array anterior utilizando funciones para obtener el mismo resultado.</td>
+                        <td><a href="./codigoPHP/ejercicio16.php" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio16.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td>Inicializar un array (bidimensional con dos índices numéricos) donde almacenamos el nombre de las personas que tienen reservado el
+                            asiento en un teatro de 20 filas y 15 asientos por fila</td>
+                        <td><a href="./codigoPHP/ejercicio17.php" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio17.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Recorrer el array anterior utilizando funciones para obtener el mismo resultado.</td>
+                        <td><a href="./codigoPHP/ejercicio18.php" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio18.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>Construir una librería de funciones de validación de campos de formularios (LibreríaValidacionFormularios.php) para utilizarla en los
+                                siguientes ejercicios. Discusión: diferencia entre librería de funciones y clase</td>
+                        <td><a href="" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio19.php" class="btn btn-codigo">Codigo</a></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>Convertir la LibreriaValidacionFormularios.php en una clase ValidacionFormularios.php. El profesor facilitará a los alumnos la clase
+                            AAMMDDValidacionFormularios.php desarrollada en el curso anterior como punto de partida.</td>
+                        <td><a href="" class="btn btn-ejecutar">Ejecutar</a></td>
+                        <td><a href="./mostarcodigo/muestraEjercicio20.php" class="btn btn-codigo">Codigo</a></td>
                     </tr>
                     <tr>
                         <td>21</td>

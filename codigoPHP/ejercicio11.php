@@ -5,7 +5,10 @@
  * @description Ejercicio 11: Mostrar el documento PHPDoc generado con phpDocumentor.
  */
 
+// Ruta relativa al archivo principal de la documentación generada por phpDocumentor
 $rutaPhpDoc = '../doc/phpdoc/index.html';
+
+// Comprueba si el archivo de documentación existe en el servidor antes de intentar mostrarlo
 $existeDoc = file_exists($rutaPhpDoc);
 ?>
 <!DOCTYPE html>
@@ -67,24 +70,31 @@ $existeDoc = file_exists($rutaPhpDoc);
     </style>
 </head>
 <body>
+    <!-- Barra de navegación superior -->
     <nav>
         <h2>Ejercicio 11 · Documentación PHPDoc</h2>
     </nav>
+
     <main>
         <?php if ($existeDoc): ?>
+            <!-- Si la documentación existe, ofrece un enlace para abrirla en pestaña nueva -->
             <p>
                 <a href="<?php echo htmlspecialchars($rutaPhpDoc); ?>" target="_blank">
                     Abrir documentación PHPDoc en una pestaña nueva
                 </a>
             </p>
+            <!-- Incrusta la documentación PHPDoc directamente en la página mediante un iframe -->
             <iframe class="visor-phpdoc" src="<?php echo htmlspecialchars($rutaPhpDoc); ?>" title="Documentación PHPDoc"></iframe>
         <?php else: ?>
+            <!-- Si no se encuentra el archivo, muestra un aviso indicando la ruta esperada -->
             <p style="color: red;">
                 No se ha encontrado la documentación en <code><?php echo htmlspecialchars($rutaPhpDoc); ?></code>.
                 Genera primero el PHPDoc ejecutando phpDocumentor.
             </p>
         <?php endif; ?>
     </main>
+
+    <!-- Pie de página con autoría y enlace de retorno al índice -->
     <footer>
         <div>
             <a href="../../ACPDWESProyectoDWES/indexProyectoDWES.php">Álvaro Calderón Pérez</a>

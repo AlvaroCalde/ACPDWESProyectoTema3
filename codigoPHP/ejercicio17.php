@@ -5,10 +5,11 @@
  * @description Ejercicio 17: Array bidimensional de un teatro (20x15) recorrido con foreach, for y while.
  */
 
+// Constantes que definen el número total de filas y asientos por fila
 define('FILAS', 20);
 define('ASIENTOS', 15);
 
-// Inicializamos todos los asientos vacíos (null)
+// Inicializamos todos los asientos del array bidimensional vacíos (null)
 $aTeatro = [];
 for ($fila = 1; $fila <= FILAS; $fila++) {
     for ($asiento = 1; $asiento <= ASIENTOS; $asiento++) {
@@ -16,7 +17,7 @@ for ($fila = 1; $fila <= FILAS; $fila++) {
     }
 }
 
-// Ocupamos únicamente 5 asientos
+// Ocupamos únicamente 5 asientos con nombres de espectadores
 $aTeatro[1][3]   = 'Álvaro';
 $aTeatro[4][10]  = 'Lucía';
 $aTeatro[9][7]   = 'Carlos';
@@ -75,15 +76,21 @@ $aTeatro[20][15] = 'Marcos';
         </style>
 </head>
 <body>
+    <!-- Barra de navegación superior -->
     <nav>
         <h2>Ejercicio 17 · Teatro (foreach, for, while)</h2>
     </nav>
+
     <main>
+        <!-- Primer método: recorrido con bucles foreach anidados -->
         <h3>1. Recorrido con foreach()</h3>
         <ul>
             <?php
+            // Recorre cada fila obteniendo su número ($numFila) y su array de asientos ($aFila)
             foreach ($aTeatro as $numFila => $aFila) {
+                // Recorre cada asiento de la fila obteniendo su número y el ocupante
                 foreach ($aFila as $numAsiento => $persona) {
+                    // Muestra el elemento de lista solo si el asiento está ocupado
                     if ($persona !== null) {
                         echo "<li>Fila {$numFila}, Asiento {$numAsiento}: <strong>" . htmlspecialchars($persona) . "</strong></li>";
                     }
@@ -92,11 +99,15 @@ $aTeatro[20][15] = 'Marcos';
             ?>
         </ul>
 
+        <!-- Segundo método: recorrido con bucles for anidados usando índices numéricos -->
         <h3>2. Recorrido con for()</h3>
         <ul>
             <?php
+            // Itera desde la fila 1 hasta el total de FILAS
             for ($fila = 1; $fila <= FILAS; $fila++) {
+                // Itera desde el asiento 1 hasta el total de ASIENTOS
                 for ($asiento = 1; $asiento <= ASIENTOS; $asiento++) {
+                    // Comprueba directamente la posición [$fila][$asiento]
                     if ($aTeatro[$fila][$asiento] !== null) {
                         echo "<li>Fila {$fila}, Asiento {$asiento}: <strong>" . htmlspecialchars($aTeatro[$fila][$asiento]) . "</strong></li>";
                     }
@@ -105,23 +116,31 @@ $aTeatro[20][15] = 'Marcos';
             ?>
         </ul>
 
+        <!-- Tercer método: recorrido con bucles while anidados y contadores manuales -->
         <h3>3. Recorrido con while()</h3>
         <ul>
             <?php
+            // Inicializa el contador de filas
             $fila = 1;
             while ($fila <= FILAS) {
+                // Reinicia el contador de asientos al empezar cada fila
                 $asiento = 1;
                 while ($asiento <= ASIENTOS) {
+                    // Muestra el asiento si contiene una persona
                     if ($aTeatro[$fila][$asiento] !== null) {
                         echo "<li>Fila {$fila}, Asiento {$asiento}: <strong>" . htmlspecialchars($aTeatro[$fila][$asiento]) . "</strong></li>";
                     }
+                    // Incrementa el contador de asiento
                     $asiento++;
                 }
+                // Incrementa el contador de fila
                 $fila++;
             }
             ?>
         </ul>
     </main>
+
+    <!-- Pie de página con autoría y enlace de retorno al índice -->
     <footer>
         <div>
             <a href="../../ACPDWESProyectoDWES/indexProyectoDWES.php">Álvaro Calderón Pérez</a>

@@ -5,9 +5,11 @@
  * @description Ejercicio 18: Recorrer el array bidimensional del teatro utilizando funciones.
  */
 
+// Constantes que definen las dimensiones del teatro
 define('FILAS', 20);
 define('ASIENTOS', 15);
 
+// Inicialización del array bidimensional del teatro con todos los asientos vacíos (null)
 $aTeatro = [];
 for ($fila = 1; $fila <= FILAS; $fila++) {
     for ($asiento = 1; $asiento <= ASIENTOS; $asiento++) {
@@ -15,6 +17,7 @@ for ($fila = 1; $fila <= FILAS; $fila++) {
     }
 }
 
+// Asignación de algunos espectadores en filas y asientos específicos
 $aTeatro[1][3]   = 'Álvaro';
 $aTeatro[4][10]  = 'Lucía';
 $aTeatro[9][7]   = 'Carlos';
@@ -73,38 +76,50 @@ $aTeatro[20][15] = 'Marcos';
         </style>
 </head>
 <body>
+    <!-- Barra de navegación superior -->
     <nav>
         <h2>Ejercicio 18 · Teatro con funciones</h2>
     </nav>
+
     <main>
+        <!-- Primer método: recorrido manual manipulando el puntero interno de los arrays -->
         <h3>1. Con funciones de puntero (reset, key, current, next)</h3>
         <ul>
             <?php
+            // Sitúa el puntero interno al principio del array principal (filas)
             reset($aTeatro);
             while (key($aTeatro) !== null) {
-                $numFila = key($aTeatro);
-                $aFila = current($aTeatro);
+                $numFila = key($aTeatro);     // Obtiene el número de fila actual
+                $aFila = current($aTeatro);   // Obtiene el array de asientos de esa fila
 
+                // Sitúa el puntero interno al principio de la fila actual (asientos)
                 reset($aFila);
                 while (key($aFila) !== null) {
-                    $numAsiento = key($aFila);
-                    $persona = current($aFila);
+                    $numAsiento = key($aFila);    // Obtiene el número de asiento actual
+                    $persona = current($aFila);   // Obtiene el ocupante (o null si está libre)
 
+                    // Muestra el asiento solo si está ocupado
                     if ($persona !== null) {
                         echo "<li>Fila {$numFila}, Asiento {$numAsiento}: <strong>" . htmlspecialchars($persona) . "</strong></li>";
                     }
+                    // Avanza al siguiente asiento
                     next($aFila);
                 }
+                // Avanza a la siguiente fila
                 next($aTeatro);
             }
             ?>
         </ul>
 
+        <!-- Segundo método: recorrido funcional anidado con array_walk() -->
         <h3>2. Con array_walk()</h3>
         <ul>
             <?php
+            // Recorre cada fila del teatro
             array_walk($aTeatro, function ($aFila, $numFila) {
+                // Recorre cada asiento de la fila; 'use ($numFila)' permite acceder a la variable externa
                 array_walk($aFila, function ($persona, $numAsiento) use ($numFila) {
+                    // Muestra el asiento solo si está ocupado
                     if ($persona !== null) {
                         echo "<li>Fila {$numFila}, Asiento {$numAsiento}: <strong>" . htmlspecialchars($persona) . "</strong></li>";
                     }
@@ -113,6 +128,8 @@ $aTeatro[20][15] = 'Marcos';
             ?>
         </ul>
     </main>
+
+    <!-- Pie de página con enlaces al proyecto y al índice del tema -->
     <footer>
         <div>
             <a href="../../ACPDWESProyectoDWES/indexProyectoDWES.php">Álvaro Calderón Pérez</a>

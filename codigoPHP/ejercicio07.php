@@ -60,7 +60,8 @@
                      * @since 07-10-2026
                      * Mostrar el nombre del fichero que se está ejecutando.
                      */
-
+                     
+                     // almacena el nombre del fichero actual
                     $sNombreFichero= basename($_SERVER['PHP_SELF']);
                     echo "Nombre del fichero en ejecución: ".$sNombreFichero."\n";
                 ?>

@@ -71,6 +71,7 @@
                      */
                 
                     if(isset($_REQUEST['submit'])){
+                        // Recoge los datos introducidos por el usuario
                         $sNombre = $_REQUEST['nombre'];
                         $dFechaNac = $_REQUEST['fecha'];
                         $fSueldo= $_REQUEST['sueldo'];

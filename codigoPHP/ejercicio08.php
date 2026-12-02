@@ -60,7 +60,8 @@
                      * @since 07-10-2026
                      * Mostrar la dirección IP del equipo desde el que estás accediendo.
                      */
-
+                     
+                // almacena el nombre del equipo
                     $sIPEquipo= basename($_SERVER['REMOTE_ADDR']);
                     echo "La IP del equipo es: ".$sIPEquipo."\n";
                 ?>

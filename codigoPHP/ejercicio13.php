@@ -13,6 +13,7 @@
  * @return int Número total de visitas acumuladas desde la fecha indicada.
  */
 function contarVisitasDesdeFecha(string $fechaInicio, string $rutaFichero = '../tmp/visitas_ej13.txt'): int {
+    // Instancia la fecha actual y la fecha límite de inicio para poder compararlas
     $oFechaActual = new DateTime();
     $oFechaInicio = new DateTime($fechaInicio);
 
@@ -21,39 +22,42 @@ function contarVisitasDesdeFecha(string $fechaInicio, string $rutaFichero = '../
         return 0;
     }
 
-    // Crear el directorio si no existe
+    // Obtiene la ruta del directorio padre y lo crea de forma recursiva si no existe
     $directorio = dirname($rutaFichero);
     if (!is_dir($directorio)) {
         mkdir($directorio, 0775, true);
     }
 
+    // Inicializa el contador por si el fichero no existe o ha cambiado la fecha de inicio
     $visitas = 0;
 
-    // Si existe el fichero, comprobamos si pertenece a la misma fecha de inicio
+    // Si el fichero ya existe, lee su contenido JSON y verifica que corresponda a la misma fecha de inicio
     if (file_exists($rutaFichero)) {
         $contenido = file_get_contents($rutaFichero);
-        $datos = json_decode($contenido, true);
+        $datos = json_decode($contenido, true); // Decodifica el JSON como array asociativo
 
+        // Solo recupera las visitas acumuladas si la estructura es válida y la fecha coincide
         if (is_array($datos) && isset($datos['fechaInicio'], $datos['visitas']) && $datos['fechaInicio'] === $fechaInicio) {
             $visitas = (int) $datos['visitas'];
         }
     }
 
-    // Incrementamos la visita actual y guardamos con bloqueo exclusivo (LOCK_EX)
+    // Incrementa el contador con la visita actual y prepara el nuevo JSON
     $visitas++;
     $nuevoContenido = json_encode([
         'fechaInicio' => $fechaInicio,
         'visitas' => $visitas
     ]);
 
+    // Guarda el archivo usando bloqueo exclusivo (LOCK_EX) para evitar corrupción si hay visitas simultáneas
     file_put_contents($rutaFichero, $nuevoContenido, LOCK_EX);
 
     return $visitas;
 }
 
-// Fecha desde la que queremos empezar a contar
+// Configuración de la fecha de inicio y obtención del total de visitas
 $fechaDesde = '2026-11-01';
-$oFechaMostrar = new DateTime($fechaDesde);
+$oFechaMostrar = new DateTime($fechaDesde); // Objeto DateTime para formatear la fecha en la vista
 $numVisitas = contarVisitasDesdeFecha($fechaDesde);
 ?>
 <!DOCTYPE html>
@@ -108,17 +112,22 @@ $numVisitas = contarVisitasDesdeFecha($fechaDesde);
         </style>
 </head>
 <body>
+    <!-- Barra de navegación superior -->
     <nav>
         <h2>Ejercicio 13 · Contador de visitas</h2>
     </nav>
+
     <main>
         <h3>Registro de visitas</h3>
+        <!-- Muestra el total de visitas ajustando singular/plural y la fecha en formato español (d/m/Y) -->
         <p>
             Esta página ha recibido <strong><?php echo $numVisitas; ?></strong>
             <?php echo ($numVisitas === 1) ? 'visita' : 'visitas'; ?>
             desde el <strong><?php echo $oFechaMostrar->format('d/m/Y'); ?></strong>.
         </p>
     </main>
+
+    <!-- Pie de página con autoría y enlace de retorno al índice -->
     <footer>
         <div>
             <a href="../../ACPDWESProyectoDWES/indexProyectoDWES.php">Álvaro Calderón Pérez</a>

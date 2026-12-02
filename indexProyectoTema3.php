@@ -153,7 +153,7 @@
                     </tr>
                     <tr>
                         <td>11</td>
-                        <td>Mostrar el documento PHPDoc del proyecto que se está ejecutando generado con PHP Documentor</td>
+                        <td>Mostrar el documento PHPDoc del proyecto que se está ejecutando generado con PHP Documentor (no funciona en el server)</td>
                         <td><a href="" class="btn btn-ejecutar">Ejecutar</a></td>
                         <td><a href="./mostarcodigo/muestraEjercicio11.php" class="btn btn-codigo">Codigo</a></td>
                     </tr>
